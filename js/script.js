@@ -62,23 +62,23 @@ function getLocalIcon(conditionText) {
   }
   // Parcialmente nublado (Sol com nuvem)
   if (text.includes('partly cloudy')) {
-    return './images/Group-(16).png';
+    return './images/Group_13.png';
   }
   // Nublado / Encoberto
   if (text.includes('cloudy') || text.includes('overcast')) {
-    return './images/Group-(10).png';
+    return './images/Group_4.png';
   }
   // Chuva / Garoa
   if (text.includes('rain') || text.includes('drizzle')) {
-    return './images/Group-(11).png';
+    return './images/Group_5.png';
   }
   // Tempestade / Raios
   if (text.includes('thunder') || text.includes('storm')) {
-    return './images/Group-(12).png';
+    return './images/Group_6.png';
   }
 
   // Fallback (Caso não ache nenhuma palavra conhecida)
-  return './images/Group-(10).png';
+  return './images/Group_14.png';
 }
 
 function render(data) {

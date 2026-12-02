@@ -1,2 +1,0 @@
-base color #7775FC
-alternative base color #919FF8
