@@ -73,7 +73,7 @@ function render(data) {
   const iconName = getMeteoconIcon(data.condition);
 
   // Usa o CDN via unpkg
-  els.icon.src = `https://unpkg.com/@meteocons/svg@2.0.0/fill/${iconName}.svg`;
+  els.icon.src = `https://cdn.jsdelivr.net/npm/@meteocons/svg@2.0.0/fill/${iconName}.svg`;
   els.icon.alt = `Condição atual: ${data.condition}`;
   els.icon.style.display = 'block';
 
