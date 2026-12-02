@@ -83,7 +83,7 @@ function render(data) {
 function render(data) {
   const current = data.current;
   const location = data.location;
-  const condition = current.condition;
+  const condition = data.condition;
 
   // Ícone da WeatherAPI
   if (condition?.icon) {
