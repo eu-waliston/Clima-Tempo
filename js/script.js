@@ -50,44 +50,18 @@ function showError(message) {
   els.message.textContent = message;
 }
 
-/* ───────────── Ícones Locais ───────────── */
-
-// Mapeia o texto da condição (WeatherAPI) para as imagens da sua pasta local
-function getLocalIcon(conditionText) {
-  const text = conditionText.toLowerCase();
-
-  // Sol / Limpo
-  if (text.includes('sunny') || text.includes('clear')) {
-    return './images/Group-(18).png';
-  }
-  // Parcialmente nublado (Sol com nuvem)
-  if (text.includes('partly cloudy')) {
-    return './images/Group_13.png';
-  }
-  // Nublado / Encoberto
-  if (text.includes('cloudy') || text.includes('overcast')) {
-    return './images/Group_4.png';
-  }
-  // Chuva / Garoa
-  if (text.includes('rain') || text.includes('drizzle')) {
-    return './images/Group_5.png';
-  }
-  // Tempestade / Raios
-  if (text.includes('thunder') || text.includes('storm')) {
-    return './images/Group_6.png';
-  }
-
-  // Fallback (Caso não ache nenhuma palavra conhecida)
-  return './images/Group_14.png';
-}
+/* ───────────── Renderização ───────────── */
 
 function render(data) {
-  // Usa a imagem local mapeada em vez do data.icon da API
-  els.icon.src = getLocalIcon(data.condition);
-  els.icon.alt = `Condição atual: ${data.condition}`;
-
-  // Garante que o ícone não fique escondido
-  els.icon.style.display = 'block';
+  // A API já manda o link do ícone.
+  // O backend (api/weather.js) já corrigiu o "//" para "https://".
+  if (data.icon) {
+    els.icon.src = data.icon;
+    els.icon.alt = `Condição atual: ${data.condition}`;
+    els.icon.style.display = 'block';
+  } else {
+    els.icon.style.display = 'none';
+  }
 
   els.cityTitle.textContent = [data.city, data.country].filter(Boolean).join(', ');
   els.temp.textContent      = `${data.temp}°C`;
