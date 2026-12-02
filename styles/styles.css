@@ -211,7 +211,7 @@
   .card__content {
     display: grid;
     grid-template-columns: auto 1fr;
-    align-items: center;
+    align-items: start; /* Alterado de center para start para alinhar o ícone no topo */
     gap: clamp(1rem, 3vw, 1.75rem);
     animation: rise 420ms var(--ease-out) both;
   }
@@ -220,10 +220,8 @@
     inline-size: clamp(4rem, 12vw, 6rem);
     block-size: auto;
     aspect-ratio: 1;
-    padding: .5rem;
-    border-radius: 50%;
-    background: light-dark(#fff, rgb(255 255 255 / .12));
-    box-shadow: var(--shadow-sm);
+    object-fit: contain; /* Garante que a imagem não seja cortada */
+    /* Removido padding, border-radius, background e box-shadow */
   }
 
   .card__info { display: grid; gap: .15rem; min-inline-size: 0; }

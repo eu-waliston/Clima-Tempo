@@ -50,9 +50,44 @@ function showError(message) {
   els.message.textContent = message;
 }
 
+/* ───────────── Ícones Locais ───────────── */
+
+// Mapeia o texto da condição (WeatherAPI) para as imagens da sua pasta local
+function getLocalIcon(conditionText) {
+  const text = conditionText.toLowerCase();
+
+  // Sol / Limpo
+  if (text.includes('sunny') || text.includes('clear')) {
+    return './images/Group-(18).png';
+  }
+  // Parcialmente nublado (Sol com nuvem)
+  if (text.includes('partly cloudy')) {
+    return './images/Group-(16).png';
+  }
+  // Nublado / Encoberto
+  if (text.includes('cloudy') || text.includes('overcast')) {
+    return './images/Group-(10).png';
+  }
+  // Chuva / Garoa
+  if (text.includes('rain') || text.includes('drizzle')) {
+    return './images/Group-(11).png';
+  }
+  // Tempestade / Raios
+  if (text.includes('thunder') || text.includes('storm')) {
+    return './images/Group-(12).png';
+  }
+
+  // Fallback (Caso não ache nenhuma palavra conhecida)
+  return './images/Group-(10).png';
+}
+
 function render(data) {
-  els.icon.src = data.icon;
+  // Usa a imagem local mapeada em vez do data.icon da API
+  els.icon.src = getLocalIcon(data.condition);
   els.icon.alt = `Condição atual: ${data.condition}`;
+
+  // Garante que o ícone não fique escondido
+  els.icon.style.display = 'block';
 
   els.cityTitle.textContent = [data.city, data.country].filter(Boolean).join(', ');
   els.temp.textContent      = `${data.temp}°C`;
@@ -89,7 +124,6 @@ async function loadWeather(query) {
       headers: { Accept: 'application/json' },
     });
 
-    // Rota /api não existe (ex.: abrindo o HTML direto ou servidor estático)
     if (response.status === 404) {
       throw new Error('Servidor da API indisponível. Rode com "vercel dev" ou faça o deploy na Vercel.');
     }
