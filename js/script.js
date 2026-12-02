@@ -1,22 +1,22 @@
-const ENDPOINT    = '/api/weather';
+const ENDPOINT = '/api/weather';
 const DEFAULT_CITY = 'São Paulo';
-const STORAGE_KEY  = 'clima-tempo:last-city';
+const STORAGE_KEY = 'clima-tempo:last-city';
 
 const els = {
-  form:      document.querySelector('#search-form'),
-  input:     document.querySelector('#city'),
-  geo:       document.querySelector('#geo'),
-  card:      document.querySelector('#card'),
-  content:   document.querySelector('#content'),
-  message:   document.querySelector('#message'),
-  icon:      document.querySelector('#icon'),
+  form: document.querySelector('#search-form'),
+  input: document.querySelector('#city'),
+  geo: document.querySelector('#geo'),
+  card: document.querySelector('#card'),
+  content: document.querySelector('#content'),
+  message: document.querySelector('#message'),
+  icon: document.querySelector('#icon'),
   cityTitle: document.querySelector('#city-title'),
-  temp:      document.querySelector('#temp'),
-  status:    document.querySelector('#status'),
-  feels:     document.querySelector('#feels'),
-  humidity:  document.querySelector('#humidity'),
-  wind:      document.querySelector('#wind'),
-  updated:   document.querySelector('#updated'),
+  temp: document.querySelector('#temp'),
+  status: document.querySelector('#status'),
+  feels: document.querySelector('#feels'),
+  humidity: document.querySelector('#humidity'),
+  wind: document.querySelector('#wind'),
+  updated: document.querySelector('#updated'),
 };
 
 const ERROR_MESSAGES = {
@@ -30,7 +30,7 @@ const ERROR_MESSAGES = {
 const timeFormatter = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 let controller = null;
-let requestId  = 0;
+let requestId = 0;
 
 /* ───────────── Estados da UI ───────────── */
 
@@ -56,19 +56,19 @@ function render(data) {
   // A API já manda o link do ícone.
   // O backend (api/weather.js) já corrigiu o "//" para "https://".
   if (data.icon) {
-    els.icon.src = data.icon;
-    els.icon.alt = `Condição atual: ${data.condition}`;
+    els.icon.src = data.condition.icon;
+    els.icon.alt = `Condição atual: ${data.condition.text}`;
     els.icon.style.display = 'block';
   } else {
     els.icon.style.display = 'none';
   }
 
   els.cityTitle.textContent = [data.city, data.country].filter(Boolean).join(', ');
-  els.temp.textContent      = `${data.temp}°C`;
-  els.status.textContent    = data.condition;
-  els.feels.textContent     = `${data.feelsLike}°C`;
-  els.humidity.textContent  = `${data.humidity}%`;
-  els.wind.textContent      = `${data.wind} km/h`;
+  els.temp.textContent = `${data.temp}°C`;
+  els.status.textContent = data.condition;
+  els.feels.textContent = `${data.feelsLike}°C`;
+  els.humidity.textContent = `${data.humidity}%`;
+  els.wind.textContent = `${data.wind} km/h`;
 
   els.updated.textContent = data.updatedAt
     ? `Atualizado às ${timeFormatter.format(new Date(data.updatedAt * 1000))}`
