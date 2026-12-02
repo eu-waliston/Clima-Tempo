@@ -66,6 +66,20 @@ function render(data) {
     els.icon.onload = () => {
       console.log('Ícone carregado:', data.icon);
     };
+
+    const condition = data.condition.toLowerCase();
+
+    let weatherType = 'clouds';
+
+    if (/chuva|garoa|tempestade|trovoada/.test(condition)) {
+      weatherType = 'rain';
+    } else if (/neve|nevando/.test(condition)) {
+      weatherType = 'snow';
+    } else if (/sol|ensolarado|limpo|céu claro/.test(condition)) {
+      weatherType = 'sun';
+    }
+
+    document.body.dataset.weather = weatherType;
   } else {
     els.icon.style.display = 'none';
   }
