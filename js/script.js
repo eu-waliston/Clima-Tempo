@@ -51,13 +51,12 @@ function showError(message) {
 }
 
 /* ───────────── Renderização ───────────── */
-
+/*
 function render(data) {
-  // A API já manda o link do ícone.
-  // O backend (api/weather.js) já corrigiu o "//" para "https://".
+  // A API do SEU backend já devolve data.icon e data.condition como strings
   if (data.icon) {
-    els.icon.src = data.condition.icon;
-    els.icon.alt = `Condição atual: ${data.condition.text}`;
+    els.icon.src = data.icon;
+    els.icon.alt = `Condição atual: ${data.condition}`;
     els.icon.style.display = 'block';
   } else {
     els.icon.style.display = 'none';
@@ -65,13 +64,57 @@ function render(data) {
 
   els.cityTitle.textContent = [data.city, data.country].filter(Boolean).join(', ');
   els.temp.textContent = `${data.temp}°C`;
-  els.status.textContent = data.condition;
+  els.status.textContent = data.condition; // Aqui é uma string, não um objeto!
   els.feels.textContent = `${data.feelsLike}°C`;
   els.humidity.textContent = `${data.humidity}%`;
   els.wind.textContent = `${data.wind} km/h`;
 
   els.updated.textContent = data.updatedAt
     ? `Atualizado às ${timeFormatter.format(new Date(data.updatedAt * 1000))}`
+    : '';
+
+  els.card.setAttribute('aria-busy', 'false');
+  els.message.hidden = true;
+  els.content.hidden = false;
+}
+*/
+
+
+function render(data) {
+  const current = data.current;
+  const location = data.location;
+  const condition = current.condition;
+
+  // Ícone da WeatherAPI
+  if (condition?.icon) {
+    els.icon.src = condition.icon.startsWith('//')
+      ? `https:${condition.icon}`
+      : condition.icon;
+
+    els.icon.alt = `Condição atual: ${condition.text}`;
+    els.icon.style.display = 'block';
+  } else {
+    els.icon.style.display = 'none';
+  }
+
+  // Informações da localização
+  els.cityTitle.textContent = [
+    location.name,
+    location.country
+  ].filter(Boolean).join(', ');
+
+  // Informações climáticas
+  els.temp.textContent = `${current.temp_c}°C`;
+  els.status.textContent = condition.text;
+  els.feels.textContent = `${current.feelslike_c}°C`;
+  els.humidity.textContent = `${current.humidity}%`;
+  els.wind.textContent = `${current.wind_kph} km/h`;
+
+  // Última atualização
+  els.updated.textContent = current.last_updated_epoch
+    ? `Atualizado às ${timeFormatter.format(
+        new Date(current.last_updated_epoch * 1000)
+      )}`
     : '';
 
   els.card.setAttribute('aria-busy', 'false');
