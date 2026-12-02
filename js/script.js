@@ -53,36 +53,57 @@ function showError(message) {
 /* ───────────── Renderização ───────────── */
 
 function render(data) {
-  // A API do SEU backend já devolve data.icon e data.condition como strings
-  if (data.icon) {
-    els.icon.src = data.icon;
+
+  function getWeatherIconUrl(icon) {
+    try {
+      const url = new URL(
+        icon.startsWith('//') ? `https:${icon}` : icon
+      );
+
+      if (
+        url.protocol !== 'https:' ||
+        url.hostname !== 'cdn.weatherapi.com' ||
+        !/^\/weather\/64x64\/(day|night)\/\d+\.png$/.test(url.pathname)
+      ) {
+        return null;
+      }
+
+      return `/api/weather-icon?path=${encodeURIComponent(
+        url.pathname
+      )}`;
+    } catch {
+      return null;
+    }
+  }
+
+  // Dentro de render(data):
+
+  const iconUrl = getWeatherIconUrl(data.icon);
+
+  if (iconUrl) {
+    els.icon.onerror = () => {
+      els.icon.onerror = null;
+
+      // Fallback visual caso o proxy também falhe.
+      els.icon.src =
+        'data:image/svg+xml,' +
+        encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 64 64">
+          <path fill="#a5b6ca"
+            d="M46 47H17a13 13 0 0 1-1-26
+            18 18 0 0 1 34-3 15 15 0 0 1-4 29Z"/>
+        </svg>
+      `);
+    };
+
+    els.icon.src = iconUrl;
     els.icon.alt = `Condição atual: ${data.condition}`;
     els.icon.style.display = 'block';
-
-    els.icon.onerror = () => {
-      console.error('Falha ao carregar ícone:', data.icon);
-    };
-
-    els.icon.onload = () => {
-      console.log('Ícone carregado:', data.icon);
-    };
-
-    const condition = data.condition.toLowerCase();
-
-    let weatherType = 'clouds';
-
-    if (/chuva|garoa|tempestade|trovoada/.test(condition)) {
-      weatherType = 'rain';
-    } else if (/neve|nevando/.test(condition)) {
-      weatherType = 'snow';
-    } else if (/sol|ensolarado|limpo|céu claro/.test(condition)) {
-      weatherType = 'sun';
-    }
-
-    document.body.dataset.weather = weatherType;
   } else {
     els.icon.style.display = 'none';
   }
+
 
   els.cityTitle.textContent = [data.city, data.country].filter(Boolean).join(', ');
   els.temp.textContent = `${data.temp}°C`;
