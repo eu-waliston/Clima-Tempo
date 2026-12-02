@@ -51,7 +51,7 @@ function showError(message) {
 }
 
 /* ───────────── Renderização ───────────── */
-/*
+
 function render(data) {
   // A API do SEU backend já devolve data.icon e data.condition como strings
   if (data.icon) {
@@ -71,50 +71,6 @@ function render(data) {
 
   els.updated.textContent = data.updatedAt
     ? `Atualizado às ${timeFormatter.format(new Date(data.updatedAt * 1000))}`
-    : '';
-
-  els.card.setAttribute('aria-busy', 'false');
-  els.message.hidden = true;
-  els.content.hidden = false;
-}
-*/
-
-
-function render(data) {
-  const current = data.current;
-  const location = data.location;
-  const condition = data.condition;
-
-  // Ícone da WeatherAPI
-  if (condition?.icon) {
-    els.icon.src = condition.icon.startsWith('//')
-      ? `https:${condition.icon}`
-      : condition.icon;
-
-    els.icon.alt = `Condição atual: ${condition.text}`;
-    els.icon.style.display = 'block';
-  } else {
-    els.icon.style.display = 'none';
-  }
-
-  // Informações da localização
-  els.cityTitle.textContent = [
-    location.name,
-    location.country
-  ].filter(Boolean).join(', ');
-
-  // Informações climáticas
-  els.temp.textContent = `${current.temp_c}°C`;
-  els.status.textContent = condition.text;
-  els.feels.textContent = `${current.feelslike_c}°C`;
-  els.humidity.textContent = `${current.humidity}%`;
-  els.wind.textContent = `${current.wind_kph} km/h`;
-
-  // Última atualização
-  els.updated.textContent = current.last_updated_epoch
-    ? `Atualizado às ${timeFormatter.format(
-        new Date(current.last_updated_epoch * 1000)
-      )}`
     : '';
 
   els.card.setAttribute('aria-busy', 'false');
