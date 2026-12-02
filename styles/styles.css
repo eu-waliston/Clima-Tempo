@@ -17,6 +17,16 @@
   [hidden] { display: none !important; }
 }
 
+#icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  opacity: 1;
+  visibility: visible;
+  flex-shrink: 0;
+}
+
 /* ───────────────────────── TOKENS ──────────────────────── */
 @layer tokens {
   :root {

@@ -58,6 +58,14 @@ function render(data) {
     els.icon.src = data.icon;
     els.icon.alt = `Condição atual: ${data.condition}`;
     els.icon.style.display = 'block';
+
+    els.icon.onerror = () => {
+      console.error('Falha ao carregar ícone:', data.icon);
+    };
+
+    els.icon.onload = () => {
+      console.log('Ícone carregado:', data.icon);
+    };
   } else {
     els.icon.style.display = 'none';
   }
