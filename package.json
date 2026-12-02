@@ -14,15 +14,21 @@
   "bugs": {
     "url": "https://github.com/eu-waliston/clima-tempo/issues"
   },
-  "keywords": ["weather", "clima", "vercel", "serverless", "javascript"],
+  "keywords": [
+    "weather",
+    "clima",
+    "vercel",
+    "serverless",
+    "javascript"
+  ],
   "engines": {
     "node": ">=20"
   },
-  "scripts": {
-    "dev": "vercel dev",
-    "deploy": "vercel deploy --prod"
-  },
+"scripts": {
+  "start": "vercel dev",
+  "deploy": "vercel deploy --prod"
+},
   "devDependencies": {
-    "vercel": "^39.0.0"
+    "vercel": "^68.2.0"
   }
 }
