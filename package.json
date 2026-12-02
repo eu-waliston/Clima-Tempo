@@ -1,0 +1,28 @@
+{
+  "name": "clima-tempo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "App de clima com HTML, CSS e JS modernos + Vercel Functions como proxy da WeatherAPI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Seu Nome <voce@exemplo.com> (https://github.com/eu-waliston)",
+  "homepage": "https://github.com/eu-waliston/clima-tempo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eu-waliston/clima-tempo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eu-waliston/clima-tempo/issues"
+  },
+  "keywords": ["weather", "clima", "vercel", "serverless", "javascript"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel deploy --prod"
+  },
+  "devDependencies": {
+    "vercel": "^39.0.0"
+  }
+}
