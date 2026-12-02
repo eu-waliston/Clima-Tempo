@@ -55,7 +55,7 @@ function showError(message) {
 function render(data) {
   // A API do SEU backend já devolve data.icon e data.condition como strings
   if (data.icon) {
-    els.icon.src = data.current.condition.icon;
+    els.icon.src = data.icon;
     els.icon.alt = `Condição atual: ${data.condition}`;
     els.icon.style.display = 'block';
   } else {
