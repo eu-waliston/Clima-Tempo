@@ -50,31 +50,43 @@ function showError(message) {
   els.message.textContent = message;
 }
 
-/* ───────────── Ícones Animados (Meteocons) ───────────── */
+/* ───────────── Ícones Locais ───────────── */
 
-// Mapeia a condição da WeatherAPI para os nomes de arquivos da Meteocons
-function getMeteoconIcon(conditionText) {
+// Mapeia o texto da condição (WeatherAPI) para as imagens da sua pasta local
+function getLocalIcon(conditionText) {
   const text = conditionText.toLowerCase();
 
-  if (text.includes('sunny') || text.includes('clear')) return 'clear-day';
-  if (text.includes('partly cloudy')) return 'partly-cloudy-day';
-  if (text.includes('cloudy') || text.includes('overcast')) return 'cloudy';
-  if (text.includes('rain') || text.includes('drizzle')) return 'rain';
-  if (text.includes('thunder') || text.includes('storm')) return 'thunderstorms';
-  if (text.includes('snow')) return 'snow';
-  if (text.includes('fog') || text.includes('mist')) return 'fog';
+  // Sol / Limpo
+  if (text.includes('sunny') || text.includes('clear')) {
+    return './images/Group-(18).png';
+  }
+  // Parcialmente nublado (Sol com nuvem)
+  if (text.includes('partly cloudy')) {
+    return './images/Group-(16).png';
+  }
+  // Nublado / Encoberto
+  if (text.includes('cloudy') || text.includes('overcast')) {
+    return './images/Group-(10).png';
+  }
+  // Chuva / Garoa
+  if (text.includes('rain') || text.includes('drizzle')) {
+    return './images/Group-(11).png';
+  }
+  // Tempestade / Raios
+  if (text.includes('thunder') || text.includes('storm')) {
+    return './images/Group-(12).png';
+  }
 
-  // Fallback
-  return 'clear-day';
+  // Fallback (Caso não ache nenhuma palavra conhecida)
+  return './images/Group-(10).png';
 }
 
 function render(data) {
-  // Define o nome do SVG animado
-  const iconName = getMeteoconIcon(data.condition);
-
-  // Usa o CDN via unpkg
-  els.icon.src = `https://cdn.jsdelivr.net/npm/@meteocons/svg@2.0.0/fill/${iconName}.svg`;
+  // Usa a imagem local mapeada em vez do data.icon da API
+  els.icon.src = getLocalIcon(data.condition);
   els.icon.alt = `Condição atual: ${data.condition}`;
+
+  // Garante que o ícone não fique escondido
   els.icon.style.display = 'block';
 
   els.cityTitle.textContent = [data.city, data.country].filter(Boolean).join(', ');
